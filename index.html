@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nimbus Portal – Sign in</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <div class="card" id="login">
+    <div class="logo"><span class="mark">N</span><h1>Nimbus Portal</h1></div>
+    <p class="sub">Sign in to your account</p>
+    <form id="form">
+      <label for="user">User ID</label>
+      <input id="user" autocomplete="off" placeholder="Enter user ID">
+      <label for="pass">Password</label>
+      <input id="pass" type="password" placeholder="Enter password">
+      <div class="row"><span><input type="checkbox" style="width:auto;margin:0 4px 0 0">Remember me</span><a href="#">Forgot password?</a></div>
+      <div class="err" id="err"></div>
+      <button type="submit">Sign in</button>
+    </form>
+    <p class="foot">© 2026 Nimbus Portal</p>
+  </div>
+  <div class="panel hidden" id="after" style="text-align:center">
+    <h2>✅ Signed in successfully</h2>
+    <p>Welcome, <b class="who"></b>. You are now logged in.</p>
+    <button type="button" onclick="logout()">Sign out</button>
+  </div>
+<script>
+// Login details (same for both sites)
+const USER_ID = "admin";
+const PASSWORD = "nimbus123";
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const u = document.getElementById("user").value.trim();
+  const p = document.getElementById("pass").value;
+  const err = document.getElementById("err");
+  if (!u || !p) { err.textContent = "Please enter user ID and password."; return; }
+  if (u !== USER_ID || p !== PASSWORD) { err.textContent = "Invalid user ID or password."; return; }
+  err.textContent = "";
+  document.querySelectorAll(".who").forEach(el => el.textContent = u);
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("after").classList.remove("hidden");
+});
+function logout(){
+  document.getElementById("form").reset();
+  document.getElementById("err").textContent = "";
+  document.getElementById("after").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("user").focus();
+}
+</script>
+</body></html>
